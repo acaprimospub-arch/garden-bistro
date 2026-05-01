@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Carte — Garden Bistro Lyon</title>
+  <meta name="description" content="Découvrez la carte complète du Garden Bistro Lyon : cuisine française, spécialités lyonnaises, carte des vins et carte du bar." />
+
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    /* ── Menu page extras ────────────────────────────── */
+    .menu-hero {
+      position: relative;
+      height: 38vh;
+      min-height: 280px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .menu-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./Photos/a45f49d7-b8cf-4c57-b21b-3892160974c1 2.JPG');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.04);
+    }
+    .menu-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,14,12,0.92) 0%, rgba(14,14,12,0.4) 60%, rgba(14,14,12,0.2) 100%);
+    }
+    .menu-hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 2rem 2.5rem;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .menu-hero-content h1 {
+      font-family: var(--f-serif);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--c-ivory);
+      line-height: 1.1;
+    }
+    .menu-hero-content h1 em {
+      font-style: italic;
+      color: var(--c-gold);
+    }
+    .menu-hero-content .eyebrow {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── Tab system ──────────────────────────────────── */
+    .menu-tabs-wrap {
+      position: sticky;
+      top: 80px;
+      z-index: 40;
+      background: var(--c-bg);
+      border-bottom: 1px solid var(--c-border);
+      padding: 0;
+    }
+    .menu-tabs {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      gap: 0;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--c-muted);
+      font-family: var(--f-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1.1rem 1rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.is-active,
+    .tab-btn:hover {
+      color: var(--c-gold);
+      border-bottom-color: var(--c-gold);
+    }
+
+    /* ── Tab panels ──────────────────────────────────── */
+    .menu-panel {
+      display: none;
+      padding: 4rem 0 6rem;
+    }
+    .menu-panel.is-active { display: block; }
+
+    /* ── Menu page section layout ────────────────────── */
+    .mcategory {
+      max-width: 860px;
+      margin: 0 auto 3.5rem;
+      padding: 0 2rem;
+    }
+    .mcategory-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .mcategory-name {
+      font-family: var(--f-serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--c-ivory);
+      font-style: italic;
+    }
+    .mcategory-range {
+      font-family: var(--f-sans);
+      font-size: 0.75rem;
+      color: var(--c-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .mitem {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.3rem 1.5rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(184,164,106,0.08);
+      align-items: start;
+    }
+    .mitem:last-child { border-bottom: none; }
+    .mitem-name {
+      font-family: var(--f-sans);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--c-ivory);
+      line-height: 1.4;
+    }
+    .mitem-desc {
+      grid-column: 1;
+      font-family: var(--f-sans);
+      font-size: 0.8rem;
+      color: var(--c-muted);
+      line-height: 1.4;
+      font-style: italic;
+    }
+    .mitem-price {
+      font-family: var(--f-serif);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--c-gold);
+      white-space: nowrap;
+      grid-row: 1 / 3;
+      grid-column: 2;
+      align-self: center;
+    }
+
+    /* ── Formulas ─────────────────────────────────────── */
+    .formulas-grid {
+      max-width: 860px;
+      margin: 0 auto 3.5rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .formula-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .formula-card .formula-name {
+      font-family: var(--f-serif);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--c-ivory);
+      margin-bottom: 0.5rem;
+    }
+    .formula-card .formula-detail {
+      font-family: var(--f-sans);
+      font-size: 0.82rem;
+      color: var(--c-muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+    .formula-card .formula-price {
+      font-family: var(--f-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--c-gold);
+    }
+    .formula-card .formula-price small {
+      font-size: 1rem;
+      color: var(--c-muted);
+    }
+
+    /* ── Wine section specifics ──────────────────────── */
+    .wine-region {
+      font-family: var(--f-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+    }
+    .wine-note {
+      font-family: var(--f-sans);
+      font-size: 0.78rem;
+      color: rgba(184,164,106,0.6);
+      font-style: italic;
+    }
+
+    /* ── Drinks grid ──────────────────────────────────── */
+    .cocktails-full-grid {
+      max-width: 860px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .cocktail-full-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: 10px;
+      padding: 1.4rem 1.2rem;
+      transition: border-color 0.2s;
+      cursor: default;
+    }
+    .cocktail-full-card:hover { border-color: var(--c-gold); }
+    .cocktail-full-card .cf-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      margin-bottom: 0.5rem;
+    }
+    .cocktail-full-card .cf-name {
+      font-family: var(--f-serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--c-ivory);
+      margin-bottom: 0.3rem;
+    }
+    .cocktail-full-card .cf-ingredients {
+      font-family: var(--f-sans);
+      font-size: 0.76rem;
+      color: var(--c-muted);
+      line-height: 1.4;
+      margin-bottom: 0.8rem;
+    }
+    .cocktail-full-card .cf-price {
+      font-family: var(--f-serif);
+      font-size: 1.1rem;
+      color: var(--c-gold);
+    }
+
+    /* ── Spirits table ────────────────────────────────── */
+    .spirits-table {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+    .spirits-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spirits-table th {
+      font-family: var(--f-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      text-align: left;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .spirits-table th:last-child { text-align: right; }
+    .spirits-table td {
+      font-family: var(--f-sans);
+      font-size: 0.88rem;
+      color: var(--c-ivory);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(184,164,106,0.08);
+      vertical-align: top;
+    }
+    .spirits-table td:last-child {
+      text-align: right;
+      color: var(--c-gold);
+      font-family: var(--f-serif);
+    }
+    .spirits-table td small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--c-muted);
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+
+    /* ── Sub-region label ─────────────────────────────── */
+    .msubheader {
+      font-family: var(--f-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      opacity: 0.7;
+      padding: 1.2rem 0 0.4rem;
+      border-top: 1px solid rgba(184,164,106,0.12);
+      margin-top: 0.4rem;
+    }
+    .msubheader:first-child { border-top: none; padding-top: 0; }
+
+    /* ── Bottle service grid ─────────────────────────── */
+    .bottle-grid {
+      max-width: 860px;
+      margin: 0 auto 3.5rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 3rem;
+    }
+    .bottle-grid .mitem { padding: 0.65rem 0; }
+    @media (max-width: 560px) { .bottle-grid { grid-template-columns: 1fr; } }
+
+    /* ── Barman suggestion cards ─────────────────────── */
+    .barman-grid {
+      max-width: 860px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .barman-card {
+      background: linear-gradient(135deg, rgba(184,164,106,0.08) 0%, rgba(45,74,45,0.06) 100%);
+      border: 1px solid rgba(184,164,106,0.25);
+      border-radius: 10px;
+      padding: 1.4rem 1.2rem;
+    }
+    .barman-card .bc-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      opacity: 0.7;
+      margin-bottom: 0.4rem;
+    }
+    .barman-card .bc-name {
+      font-family: var(--f-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--c-ivory);
+      margin-bottom: 0.4rem;
+    }
+    .barman-card .bc-ingredients {
+      font-family: var(--f-sans);
+      font-size: 0.74rem;
+      color: var(--c-muted);
+      line-height: 1.45;
+      margin-bottom: 0.6rem;
+    }
+    .barman-card .bc-quote {
+      font-family: var(--f-serif);
+      font-size: 0.82rem;
+      font-style: italic;
+      color: rgba(184,164,106,0.65);
+      margin-bottom: 0.8rem;
+    }
+    .barman-card .bc-price {
+      font-family: var(--f-serif);
+      font-size: 1.05rem;
+      color: var(--c-gold);
+    }
+
+    /* ── Beer columns header ─────────────────────────── */
+    .mitem-price-cols {
+      display: flex;
+      gap: 0.6rem;
+      white-space: nowrap;
+      grid-row: 1 / 3;
+      grid-column: 2;
+      align-self: center;
+    }
+    .mitem-price-cols span {
+      font-family: var(--f-serif);
+      font-size: 0.85rem;
+      color: var(--c-gold);
+      min-width: 42px;
+      text-align: right;
+    }
+    .mitem-price-cols .col-label {
+      font-family: var(--f-sans);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-muted);
+      display: block;
+      text-align: right;
+    }
+
+    /* ── Panel intro ─────────────────────────────────── */
+    .panel-intro {
+      max-width: 860px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    .panel-intro .eyebrow { margin-bottom: 0.5rem; }
+    .panel-intro p {
+      font-family: var(--f-sans);
+      font-size: 0.9rem;
+      color: var(--c-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Gold divider ────────────────────────────────── */
+    .gold-divider {
+      max-width: 860px;
+      margin: 0 auto 3rem;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--c-muted);
+      font-family: var(--f-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--c-border);
+    }
+
+    /* ── Back link ───────────────────────────────────── */
+    .back-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 0;
+    }
+    .back-link {
+      font-family: var(--f-sans);
+      font-size: 0.8rem;
+      color: var(--c-muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--c-gold); }
+    .back-link svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; }
+
+    @media (max-width: 640px) {
+      .tab-btn { font-size: 0.7rem; padding: 0.9rem 0.5rem; letter-spacing: 0.06em; }
+      .formulas-grid { grid-template-columns: 1fr; }
+      .cocktails-full-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 400px) {
+      .cocktails-full-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="./index.html" class="nav-logo">Garden Bistro</a>
+    <ul class="nav-links" role="list">
+      <li><a href="./index.html#histoire">Histoire</a></li>
+      <li><a href="./index.html#galerie">Galerie</a></li>
+      <li><a href="./menu.html" aria-current="page">La carte</a></li>
+      <li><a href="./index.html#bar">Bar</a></li>
+      <li><a href="./index.html#avis">Avis</a></li>
+      <li><a href="./index.html#reservation">Réservation</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="./index.html#reservation" class="btn-gold nav-cta">Réserver</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile" id="navMobile" aria-hidden="true">
+    <a href="./index.html#histoire" class="mobile-link">Histoire</a>
+    <a href="./index.html#galerie" class="mobile-link">Galerie</a>
+    <a href="./menu.html" class="mobile-link">La carte</a>
+    <a href="./index.html#bar" class="mobile-link">Bar</a>
+    <a href="./index.html#avis" class="mobile-link">Avis</a>
+    <a href="./index.html#reservation" class="mobile-link">Réservation</a>
+    <a href="./index.html#reservation" class="btn-gold mobile-link" style="margin-top:1rem;">Réserver une table</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="menu-hero" aria-hidden="true">
+    <div class="menu-hero-bg"></div>
+    <div class="menu-hero-content">
+      <p class="eyebrow">Garden Bistro · Lyon</p>
+      <h1>Nos <em>cartes</em></h1>
+    </div>
+  </section>
+
+  <!-- BACK -->
+  <div class="back-bar">
+    <a href="./index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+      Retour à l'accueil
+    </a>
+  </div>
+
+  <!-- TABS -->
+  <div class="menu-tabs-wrap">
+    <div class="menu-tabs" role="tablist">
+      <button class="tab-btn is-active" role="tab" aria-selected="true"
+              data-panel="restauration" id="tab-restauration">
+        Menu Restaurant
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false"
+              data-panel="vins" id="tab-vins">
+        Carte des Vins
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false"
+              data-panel="boissons" id="tab-boissons">
+        Carte du Bar
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       PANEL 1 — MENU RESTAURANT
+       ═══════════════════════════════════════════════════ -->
+  <div class="menu-panel is-active" id="panel-restauration" role="tabpanel">
+
+    <!-- Menus -->
+    <div class="panel-intro" style="margin-top:4rem;">
+      <p class="eyebrow">Nos menus</p>
+      <p>Hors week-ends, veilles de fêtes &amp; jours fériés · 1 menu par personne · Prix nets, service compris</p>
+    </div>
+
+    <div class="formulas-grid">
+      <div class="formula-card">
+        <p class="formula-name">Menu Bistro</p>
+        <p class="formula-detail">Saucisson Lyonnais sauce moutarde<br>ou Tartare de bœuf<br>ou Tartare de saumon<br><em>&amp; ½ Saint Marcellin &amp; Dessert du jour</em></p>
+        <p class="formula-price">24,80 <small>€</small></p>
+      </div>
+      <div class="formula-card">
+        <p class="formula-name">Menu Garden</p>
+        <p class="formula-detail">Salade César ou Chèvre chaud<br><em>&amp;</em> Burger / Saumon / Rigatone<br><em>&amp; ½ Saint Marcellin &amp; Dessert au choix</em></p>
+        <p class="formula-price">34,80 <small>€</small></p>
+      </div>
+      <div class="formula-card">
+        <p class="formula-name">Menu Lyonnais</p>
+        <p class="formula-detail">Salade Lyonnaise / Pâté en croûte / Saucisson<br><em>&amp;</em> Andouillette ou Tête de veau<br><em>&amp; ½ Saint Marcellin &amp; Dessert au choix</em></p>
+        <p class="formula-price">34,80 <small>€</small></p>
+      </div>
+      <div class="formula-card">
+        <p class="formula-name">Menu Garden Bistro</p>
+        <p class="formula-detail">Burrata / Chèvre chaud / Saumon fumé<br><em>&amp;</em> Cassolette / Thon / Travers de porc<br><em>&amp; Saint Marcellin entier &amp; Dessert au choix</em></p>
+        <p class="formula-price">39,80 <small>€</small></p>
+      </div>
+    </div>
+
+    <div class="gold-divider">La carte à la pièce</div>
+
+    <!-- TAPAS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Les Tapas du Garden</span>
+        <span class="mcategory-range">9,80 € – 17,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Le pâté en croûte traditionnel</span>
+        <span class="mitem-desc">Maison Limagne</span>
+        <span class="mitem-price">9,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saumon fumé à la ficelle</span>
+        <span class="mitem-price">9,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Poulpe grillé</span>
+        <span class="mitem-price">17,80 €</span>
+      </div>
+    </div>
+
+    <!-- ENTRÉES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Entrées</span>
+        <span class="mcategory-range">14,80 € – 18,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Salade César</span>
+        <span class="mitem-desc">Poulet cuit sous vide &amp; rôti, copeaux de parmesan, croutons, sauce César</span>
+        <span class="mitem-price">16,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saumon fumé à la ficelle</span>
+        <span class="mitem-desc">Salade fraîche</span>
+        <span class="mitem-price">16,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Salade de chèvre chaud</span>
+        <span class="mitem-desc">Palais de chèvre, noix &amp; salade fraîche</span>
+        <span class="mitem-price">14,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Burrata sur focaccia grillée &amp; pesto maison</span>
+        <span class="mitem-price">15,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Burrata sur focaccia grillée, brisures truffées &amp; jambon cru</span>
+        <span class="mitem-price">18,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Salade lyonnaise</span>
+        <span class="mitem-desc">Lardons fumés, croûtons, oignons rouges &amp; œuf poché</span>
+        <span class="mitem-price">14,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Poêlée d'escargots &amp; de champignons</span>
+        <span class="mitem-desc">Accompagnée de sa focaccia croustillante</span>
+        <span class="mitem-price">16,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Pâté en croûte traditionnel</span>
+        <span class="mitem-desc">Salade &amp; sauce tartare maison</span>
+        <span class="mitem-price">14,80 €</span>
+      </div>
+    </div>
+
+    <!-- NOS SUGGESTIONS (Lyonnaises) -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Suggestions</span>
+        <span class="mcategory-range">19,80 € – 22,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Fromage entier grillé au four</span>
+        <span class="mitem-desc">250g crémeux du Jura, pommes de terre, jambon Serrano, cornichons &amp; salade fraîche</span>
+        <span class="mitem-price">22,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saucisson lyonnais</span>
+        <span class="mitem-desc">Sauce moutarde maison, pommes de terre &amp; salade fraîche</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Andouillette beaujolaise</span>
+        <span class="mitem-desc">Sauce moutarde, pommes de terre &amp; salade fraîche</span>
+        <span class="mitem-price">22,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tête de veau roulée à la ficelle</span>
+        <span class="mitem-desc">Sauce tartare maison, pommes de terre &amp; salade fraîche</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+    </div>
+
+    <!-- PASTA & VEGGIE -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Pasta &amp; Veggie</span>
+        <span class="mcategory-range">16,80 € – 19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Burger veggie</span>
+        <span class="mitem-desc">Steak végétal, 2 tranches de cheddar affinées, sauce tartare maison, pommes de terre</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Rigatone aux légumes</span>
+        <span class="mitem-price">16,80 €</span>
+      </div>
+    </div>
+
+    <!-- VIANDES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Viandes</span>
+        <span class="mcategory-range">19,80 € – 29,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">L'incontournable Burger du Bistro</span>
+        <span class="mitem-desc">Steak de bœuf boucherie Limagne 180–200g</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tartare de bœuf traditionnel</span>
+        <span class="mitem-desc">Sauce tartare maison, jaune d'œuf, pommes de terre &amp; salade fraîche</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tartare de bœuf à l'italienne</span>
+        <span class="mitem-desc">Pesto maison &amp; copeaux de parmesan, pommes de terre &amp; salade fraîche</span>
+        <span class="mitem-price">19,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Travers de porc au paprika miel &amp; thym</span>
+        <span class="mitem-desc">Cuit au four, sauce BBQ maison au miel d'acacia, écrasé de pommes de terre truffé</span>
+        <span class="mitem-price">24,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Suprême de volaille IGP Label Rouge</span>
+        <span class="mitem-desc">Sauce aux morilles maison, écrasé de pomme de terre truffé</span>
+        <span class="mitem-price">24,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Cassolette du Chef</span>
+        <span class="mitem-desc">Écrasé de pommes de terre truffé</span>
+        <span class="mitem-price">22,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Entrecôte de bœuf 300g</span>
+        <span class="mitem-desc">Sauce au poivre ou chimichurri maison, pommes de terre &amp; sucrine grillée</span>
+        <span class="mitem-price">29,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Pièce de bœuf 180/200g</span>
+        <span class="mitem-desc">Sauce au poivre ou chimichurri maison, écrasé de p.d.t. truffé &amp; sucrine grillée</span>
+        <span class="mitem-price">29,80 €</span>
+      </div>
+    </div>
+
+    <!-- POISSONS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Poissons</span>
+        <span class="mcategory-range">22,80 € – 26,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Pavé de saumon</span>
+        <span class="mitem-desc">Sauce au beurre blanc maison, écrasé de p.d.t truffé, légumes au wok</span>
+        <span class="mitem-price">24,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tartare de saumon frais</span>
+        <span class="mitem-desc">Sauce soja aneth &amp; condiments maison, sur écrasé de pommes de terre truffé</span>
+        <span class="mitem-price">22,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Pavé de thon 200/220g mi-cuit</span>
+        <span class="mitem-desc">Sauce soja persillée maison, riz safrané aux petits pois</span>
+        <span class="mitem-price">26,80 €</span>
+      </div>
+    </div>
+
+    <!-- SPÉCIALITÉ -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Notre Spécialité</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Poulpe grillé &amp; persillé</span>
+        <span class="mitem-desc">Sur écrasé de pommes de terre truffé &amp; légumes au wok</span>
+        <span class="mitem-price">34,80 €</span>
+      </div>
+    </div>
+
+    <!-- FROMAGES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Fromages</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saint Marcellin entier</span>
+        <span class="mitem-price">8,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Assortiment de fromages</span>
+        <span class="mitem-price">16,80 €</span>
+      </div>
+    </div>
+
+    <!-- SAUCES EN SUPPLÉMENT -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Sauces en Supplément</span>
+        <span class="mcategory-range">3 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tomate</span>
+        <span class="mitem-price">—</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saint Marcellin</span>
+        <span class="mitem-price">3 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Morilles</span>
+        <span class="mitem-price">3 €</span>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Délices Sucrés</span>
+        <span class="mcategory-range">8,50 € – 9,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Mousse au chocolat tradition</span>
+        <span class="mitem-price">8,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Crème brûlée à la vanille</span>
+        <span class="mitem-price">8,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Moelleux aux châtaignes</span>
+        <span class="mitem-price">8,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Banoffee</span>
+        <span class="mitem-price">8,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tarte du moment</span>
+        <span class="mitem-price">8,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Café Gourmand</span>
+        <span class="mitem-price">9,80 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Thé Gourmand</span>
+        <span class="mitem-price">9,80 €</span>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:0.72rem;color:var(--c-muted);max-width:600px;margin:2rem auto 4rem;padding:0 2rem;line-height:1.6;">
+      Prix nets · Service compris
+    </p>
+
+  </div><!-- /panel-restauration -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       PANEL 2 — CARTE DES VINS
+       ═══════════════════════════════════════════════════ -->
+  <div class="menu-panel" id="panel-vins" role="tabpanel">
+
+    <div class="panel-intro" style="margin-top:4rem;">
+      <p class="eyebrow">Sélection</p>
+      <p>Notre cave réunit les grands terroirs de France et d'Italie, sélectionnés pour sublimer chaque plat.</p>
+    </div>
+
+    <!-- POTS LYONNAIS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Nos Pots Lyonnais</span>
+        <span class="mcategory-range">46 cl</span>
+      </div>
+      <p class="msubheader">Blanc</p>
+      <div class="mitem">
+        <span class="mitem-name">Viognier</span>
+        <span class="mitem-desc">Produit de France · 12,5%</span>
+        <span class="mitem-price">17 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Chardonnay</span>
+        <span class="mitem-desc">Produit de France · 12,5%</span>
+        <span class="mitem-price">17 €</span>
+      </div>
+      <p class="msubheader">Rouge</p>
+      <div class="mitem">
+        <span class="mitem-name">Côte du Rhône</span>
+        <span class="mitem-desc">13,5%</span>
+        <span class="mitem-price">16 €</span>
+      </div>
+      <p class="msubheader">Rosé</p>
+      <div class="mitem">
+        <span class="mitem-name">Côtes de Provence AOP</span>
+        <span class="mitem-desc">12,5%</span>
+        <span class="mitem-price">16 €</span>
+      </div>
+    </div>
+
+    <!-- VINS BLANCS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Vins Blancs</span>
+        <span class="mcategory-range">34 € – 96 €</span>
+      </div>
+      <p class="msubheader">Bourgogne · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Veran « Terres Secrètes » – 2024</span>
+        <span class="mitem-desc">Un chardonnay du Mâconnais tout en finesse. Fleurs blanches et agrumes.</span>
+        <span class="mitem-price">37 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Rully « Les Saint Jacques » – 2022</span>
+        <span class="mitem-desc">Bourgogne blanc de caractère. Fruits secs et fleurs, belle tension.</span>
+        <span class="mitem-price">47 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Montagny 1er Cru « Montcuchot » – 2023</span>
+        <span class="mitem-desc">L'élégance du 1er Cru. Notes de pomme fraîche, noisette et pierre blanche.</span>
+        <span class="mitem-price">46 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Givry 1er Cru – 2022</span>
+        <span class="mitem-desc">Rond et minéral. Chardonnay aux arômes de fleurs blanches et touche beurrée.</span>
+        <span class="mitem-price">56 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Chablis – 2024</span>
+        <span class="mitem-desc">La minéralité pure. Vif et tendu, fraîcheur citronnée et notes de pierre à fusil.</span>
+        <span class="mitem-price">68 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Meursault « Bois de Blagny » – 2022</span>
+        <span class="mitem-desc">Le grand blanc de gastronomie. Riche et onctueux, beurre frais, amande grillée.</span>
+        <span class="mitem-price">92 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saint-Romain « Alain Gras » – 2020</span>
+        <span class="mitem-desc">Plus tendu qu'un Meursault, minéralité tranchante, noisette fraîche et fleurs.</span>
+        <span class="mitem-price">96 €</span>
+      </div>
+      <p class="msubheader">Autres Régions · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Viognier « Méditerranée » – 2024</span>
+        <span class="mitem-desc">Très aromatique et charmeur. Pêche et abricot, bouche ronde et parfumée.</span>
+        <span class="mitem-price">34 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Uby Tortue – 2024</span>
+        <span class="mitem-desc">Côtes de Gascogne. Vif et fruité, fruits exotiques et pamplemousse.</span>
+        <span class="mitem-price">36 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Gewurztraminer – 2023</span>
+        <span class="mitem-desc">L'exubérance alsacienne. Litchi, rose et épices douces. Ample et légèrement suave.</span>
+        <span class="mitem-price">42 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Crozes-Hermitage « Les Chenets » – 2018</span>
+        <span class="mitem-desc">Blanc riche et évolué. Fruits mûrs, miel et amande grillée.</span>
+        <span class="mitem-price">58 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Condrieu – 2022</span>
+        <span class="mitem-desc">L'exception du Rhône Nord (100% Viognier). Texture grasse, violette et abricot mûr.</span>
+        <span class="mitem-price">94 €</span>
+      </div>
+      <p class="msubheader">Demi-bouteille 37,5 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Veran « Terres Secrètes » – 2020</span>
+        <span class="mitem-desc">Bourgogne · Chardonnay finesse. Fleurs blanches, finale minérale.</span>
+        <span class="mitem-price">22 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl — Bourgogne</p>
+      <div class="mitem">
+        <span class="mitem-name">Chardonnay</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saint Veran – 2024</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Montagny 1er Cru « Montcuchot » – 2023</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl — Autres Régions</p>
+      <div class="mitem">
+        <span class="mitem-name">Viognier</span>
+        <span class="mitem-price">7 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Gewurztraminer – 2023</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Uby Tortue – 2024</span>
+        <span class="mitem-price">7 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Vin du Moment</span>
+        <span class="mitem-desc">Consulter notre équipe</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+    </div>
+
+    <!-- VINS ROUGES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Vins Rouges</span>
+        <span class="mcategory-range">29 € – 104 €</span>
+      </div>
+      <p class="msubheader">Vallée du Rhône · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Joseph – 2023</span>
+        <span class="mitem-desc">Syrah typée et poivrée. Fruits noirs et violette, bouche souple et très digeste.</span>
+        <span class="mitem-price">38 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Crozes-Hermitage – 2023</span>
+        <span class="mitem-desc">La Syrah côte fruit. Tendre et gourmand, notes de framboise, bouche très souple.</span>
+        <span class="mitem-price">40 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Côte-Rôtie « La Sarrasine » – 2022</span>
+        <span class="mitem-desc">Suprême élégance. Violette, fumée et fruits noirs. Bouche racée et veloutée.</span>
+        <span class="mitem-price">96 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Châteauneuf-du-Pape – 2022</span>
+        <span class="mitem-desc">Vin solaire et généreux. Fruits noirs mûrs et épices de garrigue.</span>
+        <span class="mitem-price">104 €</span>
+      </div>
+      <p class="msubheader">Bourgogne · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Mercurey « Jouillot » – 2024</span>
+        <span class="mitem-desc">Pinot Noir charnu et expressif. Cerise et épices douces, belle densité en bouche.</span>
+        <span class="mitem-price">53 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Givry 1er Cru – 2024</span>
+        <span class="mitem-desc">La finesse du Pinot Noir. Fraise et framboise, bouche délicate aux tanins soyeux.</span>
+        <span class="mitem-price">56 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Auxey-Duresses – 2022</span>
+        <span class="mitem-desc">Pinot Noir frais et subtil. Petits fruits rouges, texture délicate.</span>
+        <span class="mitem-price">68 €</span>
+      </div>
+      <p class="msubheader">Bordelais · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Château d'Arcins – 2020</span>
+        <span class="mitem-desc">Bordeaux classique et charpenté. Fruits noirs et boisé grillé, belle structure tannique.</span>
+        <span class="mitem-price">53 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Saint-Émilion Grand Cru « Clos de la Cure » – 2022</span>
+        <span class="mitem-desc">Opulent et complexe. Fruits noirs et réglisse, structure noble et finale persistante.</span>
+        <span class="mitem-price">53 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Pauillac « Lacoste-Borie » – 2018</span>
+        <span class="mitem-desc">Grand Bordeaux classique et racé. Cassis, cèdre et tabac, structure tannique élégante.</span>
+        <span class="mitem-price">92 €</span>
+      </div>
+      <p class="msubheader">Autres Régions · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Puech-Haut « Tête de Bélier » – 2022</span>
+        <span class="mitem-desc">Languedoc puissant et solaire. Fruits noirs confits et bois précieux, riche et concentré.</span>
+        <span class="mitem-price">72 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Chianti « Torre Delle Grazie » (Italie) – 2024</span>
+        <span class="mitem-desc">Rouge italien vif. Cerise griotte et herbes séchées, belle acidité digestive.</span>
+        <span class="mitem-price">29 €</span>
+      </div>
+      <p class="msubheader">Demi-bouteille 37,5 cl — Vallée du Rhône</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Joseph « Deschants » – 2023</span>
+        <span class="mitem-desc">Syrah racée sur granit. Fruits rouges et épices, bouche structurée et élégante.</span>
+        <span class="mitem-price">24 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Crozes-Hermitage « Les Meysonniers » – 2023</span>
+        <span class="mitem-desc">Syrah Bio. Cassis, violette et poivre. Bouche ample et soyeuse.</span>
+        <span class="mitem-price">28 €</span>
+      </div>
+      <p class="msubheader">Demi-bouteille 37,5 cl — Bordelais</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Émilion « Grand Barrail Larose » – 2021</span>
+        <span class="mitem-desc">Fraîcheur et élégance. Fruits rouges croquants, bouche souple et tanins fondus.</span>
+        <span class="mitem-price">28 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl — Vallée du Rhône</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Joseph AOP – 2024</span>
+        <span class="mitem-price">7 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Crozes-Hermitage – 2023</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl — Bordelais</p>
+      <div class="mitem">
+        <span class="mitem-name">Saint Émilion – 2022</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl — Autres Régions</p>
+      <div class="mitem">
+        <span class="mitem-name">Chianti « Torre Delle Grazie » – 2024</span>
+        <span class="mitem-price">7 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Vin du Moment</span>
+        <span class="mitem-desc">Consulter notre équipe</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+    </div>
+
+    <!-- VINS ROSÉS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Vins Rosés</span>
+        <span class="mcategory-range">38 € – 75 €</span>
+      </div>
+      <p class="msubheader">Côte de Provence · Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Berne Méditerranée « Esprit Méditerranée » – 2024</span>
+        <span class="mitem-desc">Pâle et croquant. Notes de pêche et petits fruits rouges. Très désaltérant.</span>
+        <span class="mitem-price">38 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Puech-Haut « Argaly » – 2024</span>
+        <span class="mitem-desc">Vif et croquant. Robe très pâle, nez expressif de pomelo et fruits exotiques.</span>
+        <span class="mitem-price">40 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Château de Berne « Terre de Berne » – 2024</span>
+        <span class="mitem-desc">Élégance de la Provence. Fin et expressif, pamplemousse et pêche blanche.</span>
+        <span class="mitem-price">44 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Minuty Prestige – 2024</span>
+        <span class="mitem-desc">Gastronomique. Puissant et minéral, agrumes et fleurs blanches. Très équilibré.</span>
+        <span class="mitem-price">56 €</span>
+      </div>
+      <p class="msubheader">Magnum 150 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Puech-Haut « Argaly » – 2024</span>
+        <span class="mitem-desc">Vif et croquant. Très gourmand.</span>
+        <span class="mitem-price">75 €</span>
+      </div>
+      <p class="msubheader">Au Verre 14 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Côte du Provence</span>
+        <span class="mitem-price">6,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Berne Méditerranée « Esprit Méditerranée » – 2024</span>
+        <span class="mitem-price">7,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Vin du Moment</span>
+        <span class="mitem-desc">Consulter notre équipe</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+    </div>
+
+    <!-- CHAMPAGNE & PÉTILLANTS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Champagne &amp; Pétillants</span>
+      </div>
+      <p class="msubheader">Coupe / Au Verre</p>
+      <div class="mitem">
+        <span class="mitem-name">Prosecco</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Champagne Pommery – 12 cl</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Kir Royal – 12 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Piscine – 16 cl</span>
+        <span class="mitem-price">15 €</span>
+      </div>
+      <p class="msubheader">Bouteille 75 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Champagne Pommery</span>
+        <span class="mitem-price">90 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Ruinard Blanc de Blanc</span>
+        <span class="mitem-price">130 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Prosecco Italien</span>
+        <span class="mitem-price">45 €</span>
+      </div>
+      <p class="msubheader">Magnum 150 cl</p>
+      <div class="mitem">
+        <span class="mitem-name">Moët &amp; Chandon</span>
+        <span class="mitem-price">180 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Ruinard Blanc de Blanc</span>
+        <span class="mitem-price">280 €</span>
+      </div>
+    </div>
+
+    <!-- EAUX -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Eaux Minérales</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Badoit / Evian – 1 L</span>
+        <span class="mitem-price">7,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">½ Badoit / ½ Evian</span>
+        <span class="mitem-price">4,50 €</span>
+      </div>
+    </div>
+
+  </div><!-- /panel-vins -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       PANEL 3 — CARTE DU BAR
+       ═══════════════════════════════════════════════════ -->
+  <div class="menu-panel" id="panel-boissons" role="tabpanel">
+
+    <div class="panel-intro" style="margin-top:4rem;">
+      <p class="eyebrow">Bar &amp; Cocktails</p>
+      <p>Cocktails signature élaborés par nos bartenders, spiritueux d'exception et ambiance lounge jusqu'à la fermeture.</p>
+    </div>
+
+    <!-- SUGGESTION DU BARMAN -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Suggestion du Barman</span>
+        <span class="mcategory-range">12 €</span>
+      </div>
+    </div>
+    <div class="barman-grid">
+      <div class="barman-card">
+        <p class="bc-tag">Maison</p>
+        <p class="bc-name">Grégeois</p>
+        <p class="bc-ingredients">Jack Fire (6cl), citron vert, Coca-Cola</p>
+        <p class="bc-quote">Un bonbon en bouche.</p>
+        <p class="bc-price">12 €</p>
+      </div>
+      <div class="barman-card">
+        <p class="bc-tag">Maison</p>
+        <p class="bc-name">Southside</p>
+        <p class="bc-ingredients">Gin Bombay Dry (6cl), citron vert, menthe, sucre de canne</p>
+        <p class="bc-quote">La fraîcheur des chaudes nuits d'été.</p>
+        <p class="bc-price">12 €</p>
+      </div>
+      <div class="barman-card">
+        <p class="bc-tag">Maison</p>
+        <p class="bc-name">El Tropicalino</p>
+        <p class="bc-ingredients">Tequila El Jimador (4cl), Gin Bombay Dry (2cl), Amaretto, citron vert, jus d'ananas, menthe fraîche, sirop de coco</p>
+        <p class="bc-quote">Sous les sunlights des tropiques.</p>
+        <p class="bc-price">12 €</p>
+      </div>
+    </div>
+
+    <!-- COCKTAILS -->
+    <div class="mcategory" style="margin-top:1rem;">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Cocktails</span>
+        <span class="mcategory-range">8 € – 16 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Le Charles</span>
+        <span class="mitem-desc">Champagne (8cl), vodka (4cl), sirop de fraise</span>
+        <span class="mitem-price">15 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Garden Bistro</span>
+        <span class="mitem-desc">Jack Apple, Jack Fire, limonade, citron et gingembre frais</span>
+        <span class="mitem-price">14 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Mojito Royal</span>
+        <span class="mitem-desc">Rhum Bacardi carta blanca (3cl) et Oakheart (3cl), menthe fraîche, citron vert, sucre de canne, Champagne</span>
+        <span class="mitem-price">15 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Long Island</span>
+        <span class="mitem-desc">Vodka Eristoff, Gin Bombay Sapphire, Rhum Bacardi, Téquila, triple sec (1,5cl chacun), jus de citron, Coca-Cola</span>
+        <span class="mitem-price">16 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">ST-Germain Spritz</span>
+        <span class="mitem-desc">Prosecco, St Germain, Perrier, tranche de citron</span>
+        <span class="mitem-price">11 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Mojito</span>
+        <span class="mitem-desc">Rhum Bacardi carta blanca (6cl) et Oakheart (3cl), menthe fraîche, citron vert, sucre de canne, Perrier</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Gin Tonic</span>
+        <span class="mitem-desc">Bombay Sapphire (6cl), tonic water Fever Tree, citron vert</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Moscow Mule</span>
+        <span class="mitem-desc">Vodka Eristoff (6cl), ginger beer Fever Tree, gingembre frais, citron</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Expresso Martini</span>
+        <span class="mitem-desc">Vodka Eristoff (4cl), liqueur de café (1,5cl), sucre de canne (1,5cl), café, 3 grains de café</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Piña Colada</span>
+        <span class="mitem-desc">Rhum Bacardi carta blanca (6cl), lait, sirop de coco, jus d'ananas</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Cuba Libre</span>
+        <span class="mitem-desc">Rhum Bacardi carta blanca (6cl), citron vert, Coca-Cola</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Sex on the Beach</span>
+        <span class="mitem-desc">Vodka (6cl), crème de pêche, crème de framboise, jus d'ananas et de Cranberry</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Gin Fizz</span>
+        <span class="mitem-desc">Bombay Sapphire (6cl), citron vert, sucre de canne, Perrier</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Margarita</span>
+        <span class="mitem-desc">Téquila (6cl), Triple sec (3cl), Pulco citron vert, sucre de canne</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Téquila Sunrise</span>
+        <span class="mitem-desc">Téquila (6cl), jus d'orange, sirop de grenadine</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Caipirinha</span>
+        <span class="mitem-desc">Cachaça Leblond (6cl), citron vert, sucre de canne</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tí Punch</span>
+        <span class="mitem-desc">Rhum Bacardi (6cl), citron vert, sucre de canne</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Lynchburg Lemonade</span>
+        <span class="mitem-desc">Jack Daniels (4cl), triple sec (2cl), limonade, jus de citron, tranche de citron</span>
+        <span class="mitem-price">12 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Apérol Spritz</span>
+        <span class="mitem-desc">Prosecco, Apérol, Perrier, une tranche d'orange</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Negroni</span>
+        <span class="mitem-desc">Martini Rosso (2cl), Gin Bombay Sapphire (2cl), Campari (2cl)</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Martini Tonic</span>
+        <span class="mitem-desc">Martini Bianco (6cl), Schweppes, citron vert</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+    </div>
+
+    <!-- COCKTAILS SANS ALCOOL -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Cocktails Sans Alcool</span>
+        <span class="mcategory-range">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Virgin Mojito</span>
+        <span class="mitem-desc">Feuilles de menthe fraîche, citron vert, cassonade, sucre de canne, Perrier</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Équateur</span>
+        <span class="mitem-desc">Jus de banane, jus d'orange, jus d'ananas, sirop de fraise</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Virgin Piña Colada</span>
+        <span class="mitem-desc">Lait frais, sirop de coco, jus d'ananas</span>
+        <span class="mitem-price">8 €</span>
+      </div>
+    </div>
+
+    <!-- BIÈRES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Bières</span>
+        <span class="mcategory-range">25 cl / 50 cl</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Carlsberg Blonde</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4 €</span>
+          <span><span class="col-label">50cl</span>7,50 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Grimbergen Blonde</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4,50 €</span>
+          <span><span class="col-label">50cl</span>8 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Grimbergen Ambrée</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4,50 €</span>
+          <span><span class="col-label">50cl</span>8 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">1664 Blanche</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4 €</span>
+          <span><span class="col-label">50cl</span>7,50 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Monaco</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4,50 €</span>
+          <span><span class="col-label">50cl</span>8 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Panaché</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4,50 €</span>
+          <span><span class="col-label">50cl</span>8 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Picon Bière</span>
+        <div class="mitem-price-cols">
+          <span><span class="col-label">25cl</span>4,50 €</span>
+          <span><span class="col-label">50cl</span>8 €</span>
+        </div>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Desperados – 33 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Corona – 35,5 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+    </div>
+
+    <!-- APÉRITIFS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Apéritifs</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Ricard</span>
+        <span class="mitem-price">5 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Ricard + Sirop – 2 cl</span>
+        <span class="mitem-price">5,50 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Campari – 6 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Martini Bianco / Martini Rosso – 6 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Porto Rouge / Blanc – 6 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Muscat – 6 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Kir – 10 cl</span>
+        <span class="mitem-desc">Mûre, cassis, pêche ou framboise</span>
+        <span class="mitem-price">7 €</span>
+      </div>
+    </div>
+
+    <!-- SOFTS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Softs</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Red Bull – 25 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Jus de Fruits – 20 cl</span>
+        <span class="mitem-desc">Orange, ananas, pomme, banane ou tomate</span>
+        <span class="mitem-price">5 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Coca-Cola / Coca-Cola Zero – 33 cl</span>
+        <span class="mitem-price">5 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Orangina – 25 cl</span>
+        <span class="mitem-price">5 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Fuze Tea – 25 cl</span>
+        <span class="mitem-price">5 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Limonade – 25 cl</span>
+        <span class="mitem-price">4 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Vittel – 25 cl</span>
+        <span class="mitem-price">4 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Badoit – 33 cl</span>
+        <span class="mitem-price">4 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Tonic Water Fever Tree – 20 cl</span>
+        <span class="mitem-price">4 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Elderflower Fever Tree – 20 cl</span>
+        <span class="mitem-price">6 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Supplément sirop</span>
+        <span class="mitem-price">0,50 €</span>
+      </div>
+    </div>
+
+    <!-- ALCOOLS AU VERRE -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Alcools au Verre</span>
+        <span class="mcategory-range">4 cl</span>
+      </div>
+      <p class="msubheader">Vodkas</p>
+      <div class="mitem">
+        <span class="mitem-name">Vodka Eristoff</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Vodka Grey Goose</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <p class="msubheader">Rhums</p>
+      <div class="mitem">
+        <span class="mitem-name">Bacardi Carta Blanca</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Bacardi Oakheart / Spiced</span>
+        <span class="mitem-price">10 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Dom Papa Baroko</span>
+        <span class="mitem-price">11 €</span>
+      </div>
+      <p class="msubheader">Gins</p>
+      <div class="mitem">
+        <span class="mitem-name">Gin Bombay Sapphire</span>
+        <span class="mitem-price">10 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Gin Fords</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <p class="msubheader">Whiskies</p>
+      <div class="mitem">
+        <span class="mitem-name">Whisky William Lawson</span>
+        <span class="mitem-price">9 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Jack Daniels / Honey / Fire / Apple</span>
+        <span class="mitem-price">10 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Chivas – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Cardhu 12 Ans – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Aberlour 10 Ans – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Glenmorangie 10 Ans – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Oban 14 Ans – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Lagavulin 16 Ans – 4 cl</span>
+        <span class="mitem-price">13 €</span>
+      </div>
+      <p class="msubheader">Shooters</p>
+      <div class="mitem">
+        <span class="mitem-name">Shooters au choix – 4 cl</span>
+        <span class="mitem-price">4 €</span>
+      </div>
+      <div class="mitem">
+        <span class="mitem-name">Supplément soft</span>
+        <span class="mitem-price">3 €</span>
+      </div>
+    </div>
+
+    <!-- BOUTEILLES / BOTTLE SERVICE -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Bouteilles / Bottle Service</span>
+      </div>
+    </div>
+    <div class="bottle-grid">
+      <div>
+        <p class="msubheader">Vodkas</p>
+        <div class="mitem"><span class="mitem-name">Eristoff</span><span class="mitem-price">80 €</span></div>
+        <div class="mitem"><span class="mitem-name">Grey Goose</span><span class="mitem-price">120 €</span></div>
+        <p class="msubheader">Rhums</p>
+        <div class="mitem"><span class="mitem-name">Bacardi Carta Blanca</span><span class="mitem-price">80 €</span></div>
+        <div class="mitem"><span class="mitem-name">Bacardi Spiced</span><span class="mitem-price">90 €</span></div>
+        <div class="mitem"><span class="mitem-name">Dom Papa 7 Ans</span><span class="mitem-price">140 €</span></div>
+        <div class="mitem"><span class="mitem-name">Dom Papa Baroko</span><span class="mitem-price">140 €</span></div>
+        <div class="mitem"><span class="mitem-name">Cachaca Janeiro</span><span class="mitem-price">80 €</span></div>
+        <p class="msubheader">Gins</p>
+        <div class="mitem"><span class="mitem-name">Gin Bombay Sapphire</span><span class="mitem-price">90 €</span></div>
+        <div class="mitem"><span class="mitem-name">Gin Bombay Dry</span><span class="mitem-price">80 €</span></div>
+        <div class="mitem"><span class="mitem-name">Gin Fords / Yu / Citadelle / Hendrick's</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Gin Gun Powder</span><span class="mitem-price">120 €</span></div>
+        <p class="msubheader">Tequilas</p>
+        <div class="mitem"><span class="mitem-name">Tequila Jimador</span><span class="mitem-price">100 €</span></div>
+        <div class="mitem"><span class="mitem-name">Tequila Patron Silver</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Tequila Patron Reposado</span><span class="mitem-price">140 €</span></div>
+      </div>
+      <div>
+        <p class="msubheader">Whiskies</p>
+        <div class="mitem"><span class="mitem-name">Whisky William Lawson's</span><span class="mitem-price">80 €</span></div>
+        <div class="mitem"><span class="mitem-name">Jack Daniels / Fire / Apple / Honey</span><span class="mitem-price">90 €</span></div>
+        <div class="mitem"><span class="mitem-name">Chivas</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Cardhu 12 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Aberlour 10 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Glenmorangie 10 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Oban 14 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Lagavulin 16 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Craigelachie 13 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Knockando 12 Ans</span><span class="mitem-price">120 €</span></div>
+        <div class="mitem"><span class="mitem-name">Four Roses</span><span class="mitem-price">120 €</span></div>
+        <p class="msubheader">Autres</p>
+        <div class="mitem"><span class="mitem-name">Jägermeister</span><span class="mitem-price">80 €</span></div>
+        <div class="mitem">
+          <span class="mitem-name">Pack Red Bull</span>
+          <span class="mitem-desc">6 cannettes · uniquement avec les bouteilles</span>
+          <span class="mitem-price">18 €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIGESTIFS -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Digestifs</span>
+        <span class="mcategory-range">9 €</span>
+      </div>
+      <div class="mitem"><span class="mitem-name">Get 27</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Get 31</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Limoncello</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Absinthe</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Génépi</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Calvados</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Chartreuse</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Amaretto</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Armagnac</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Baileys</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Kirsh</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Eau de vie de Poire</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Eau de vie de Framboise</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Verveine</span><span class="mitem-price">9 €</span></div>
+      <div class="mitem"><span class="mitem-name">Téquila Patron Silver</span><span class="mitem-price">10 €</span></div>
+      <div class="mitem">
+        <span class="mitem-name">Cognac Hennessy XO</span>
+        <span class="mitem-price">24 €</span>
+      </div>
+    </div>
+
+    <!-- BOISSONS CHAUDES -->
+    <div class="mcategory">
+      <div class="mcategory-header">
+        <span class="mcategory-name">Boissons Chaudes</span>
+      </div>
+      <div class="mitem"><span class="mitem-name">Café Expresso</span><span class="mitem-price">2,50 €</span></div>
+      <div class="mitem"><span class="mitem-name">Grand Café</span><span class="mitem-price">3 €</span></div>
+      <div class="mitem"><span class="mitem-name">Chocolat chaud</span><span class="mitem-price">5 €</span></div>
+      <div class="mitem"><span class="mitem-name">Thés</span><span class="mitem-price">5 €</span></div>
+      <div class="mitem"><span class="mitem-name">Supplément lait</span><span class="mitem-price">0,50 €</span></div>
+    </div>
+
+    <p style="text-align:center;font-size:0.72rem;color:var(--c-muted);max-width:600px;margin:2rem auto 4rem;padding:0 2rem;line-height:1.6;">
+      L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br>
+      Prix nets, service compris. Carte des allergènes disponible au bar.
+    </p>
+
+  </div><!-- /panel-boissons -->
+
+
+  <!-- FOOTER simplifié -->
+  <footer class="footer" style="margin-top:0;" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:2rem;">
+        <p>
+          <a href="./index.html" style="color:var(--c-gold);text-decoration:none;">Garden Bistro</a>
+          — 50 rue Mercière, 69002 Lyon — 04 72 40 08 19
+        </p>
+        <p>© 2025 Garden Bistro</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Nav */
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('navBurger');
+    const mobile = document.getElementById('navMobile');
+    let open = false;
+
+    ScrollTrigger.create({
+      start: 'top -60',
+      onEnter: () => nav.classList.add('scrolled'),
+      onLeaveBack: () => nav.classList.remove('scrolled'),
+    });
+
+    gsap.from(nav, { yPercent: -120, duration: 0.9, ease: 'power2.out', delay: 0.2 });
+
+    burger.addEventListener('click', () => {
+      open = !open;
+      burger.classList.toggle('is-open', open);
+      mobile.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open);
+      mobile.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link').forEach(l =>
+      l.addEventListener('click', () => {
+        open = false;
+        burger.classList.remove('is-open');
+        mobile.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', false);
+        mobile.setAttribute('aria-hidden', true);
+        document.body.style.overflow = '';
+      })
+    );
+
+    /* Tabs */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.menu-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.panel;
+
+        tabBtns.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', false); });
+        panels.forEach(p => p.classList.remove('is-active'));
+
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', true);
+        const panel = document.getElementById('panel-' + target);
+        panel.classList.add('is-active');
+
+        /* Animate items in */
+        const items = panel.querySelectorAll('.mitem, .formula-card, .cocktail-full-card, .spirits-table tr');
+        gsap.fromTo(items,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.03, ease: 'power2.out' }
+        );
+      });
+    });
+
+    /* Check URL hash for direct deep-link */
+    if (window.location.hash === '#boissons') {
+      document.querySelector('[data-panel="boissons"]').click();
+    } else if (window.location.hash === '#vins') {
+      document.querySelector('[data-panel="vins"]').click();
+    }
+
+    /* Hero parallax */
+    gsap.to('.menu-hero-bg', {
+      yPercent: 20,
+      ease: 'none',
+      scrollTrigger: { trigger: '.menu-hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+    });
+
+    /* Entrance */
+    gsap.from('.menu-hero-content', { opacity: 0, y: 30, duration: 0.9, ease: 'power2.out', delay: 0.4 });
+
+    /* Scroll reveal items on first panel */
+    const firstItems = document.querySelectorAll('#panel-restauration .mitem, #panel-restauration .formula-card');
+    firstItems.forEach((el, i) => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, delay: i * 0.02, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 90%' } }
+      );
+    });
+
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  </script>
+</body>
+</html>
